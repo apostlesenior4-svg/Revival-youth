@@ -31,6 +31,7 @@
 - **Row-Level Security**: database RLS enforces public read-only and signed-in-admin write for executive/leader tables; frontend additionally hides all edit controls from visitors.
 - **Auth state hook**: tracks signed-in status to conditionally render editing UI.
 - **Admin entry visibility**: faint lock icon replaced with explicit "Admin Sign In" button because the original entry was nearly invisible and users couldn't find it.
+- **Church stats (user-confirmed)**: Founded **2022**; Members **100+**; Ministries **1**. Updated in both the About section stat counters and the hero panel member count.
 - No additional UI/icon packages installed beyond defaults.
 - Build and typecheck pass.
 
@@ -39,6 +40,6 @@
 - Supabase tables, credentials, and RLS policies are configured within the project environment.
 - Admin credentials and sign-in flow verified at account/password level; full browser end-to-end login + edit/upload round-trip not yet confirmed by user — watch for reported error messages.
 - Placeholder admin credentials should be changed for production.
-- Church details (founded 2015, 500+ members, service times, location) taken from provided HTML; verify accuracy with client.
+- The Ministries section still displays multiple ministry cards although the stat counter now says "1." User was asked whether to trim the section to a single card; awaiting decision on which card to keep.
 - Photo strategy is temporary (gradients/patterns) — confirm whether real photography will be supplied.
 - `.bolt/prompt` contains authoritative global instructions (beauty, stack defaults, path alias); not duplicated here.

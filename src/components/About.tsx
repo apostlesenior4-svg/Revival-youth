@@ -36,15 +36,15 @@ export default function About() {
 
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-gray-200">
               <div>
-                <div className="font-serif text-3xl font-bold text-gold-500">2015</div>
+                <div className="font-serif text-3xl font-bold text-gold-500">2022</div>
                 <div className="text-xs text-gray-500 font-semibold mt-1">Founded</div>
               </div>
               <div>
-                <div className="font-serif text-3xl font-bold text-gold-500">500+</div>
+                <div className="font-serif text-3xl font-bold text-gold-500">100+</div>
                 <div className="text-xs text-gray-500 font-semibold mt-1">Members</div>
               </div>
               <div>
-                <div className="font-serif text-3xl font-bold text-gold-500">12</div>
+                <div className="font-serif text-3xl font-bold text-gold-500">1</div>
                 <div className="text-xs text-gray-500 font-semibold mt-1">Ministries</div>
               </div>
             </div>

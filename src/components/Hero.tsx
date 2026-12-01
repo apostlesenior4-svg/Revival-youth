@@ -66,7 +66,7 @@ export default function Hero() {
             <div className="flex items-center gap-3">
               <Users className="w-5 h-5 text-gold-400" />
               <div>
-                <div className="font-bold text-sm">500+ Members</div>
+                <div className="font-bold text-sm">100+ Members</div>
                 <div className="text-xs text-navy-200">One Family</div>
               </div>
             </div>
