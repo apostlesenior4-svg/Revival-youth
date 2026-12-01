@@ -208,10 +208,10 @@ export default function ExecutiveCouncil() {
               ) : (
                 <button
                   onClick={() => setLoginOpen(true)}
-                  className="inline-flex items-center gap-2 text-gray-300 hover:text-gold-600 text-xs font-semibold transition-colors"
-                  aria-label="Admin sign in"
+                  className="inline-flex items-center gap-2 bg-navy-800 hover:bg-navy-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors"
                 >
                   <Lock className="w-3.5 h-3.5" />
+                  Admin Sign In
                 </button>
               )}
             </div>
