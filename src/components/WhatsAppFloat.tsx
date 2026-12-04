@@ -1,14 +1,16 @@
+import { whatsappGroupLink } from '@/lib/whatsapp';
+
 export default function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/2348000000000?text=Hello%20Revival%20Youth%20International%2C%20I%20want%20to%20join"
+      href={whatsappGroupLink}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-[60] flex items-center gap-3 group"
-      aria-label="Chat with us on WhatsApp"
+      aria-label="Join our WhatsApp group"
     >
       <span className="hidden sm:block bg-white text-navy-800 text-sm font-bold px-4 py-2 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-        Chat with us
+        Join our WhatsApp Group
       </span>
       <div
         className="w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-110 animate-float"

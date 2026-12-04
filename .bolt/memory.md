@@ -6,6 +6,7 @@
 - Audience: church members, visitors, and newcomers ("I'm New" CTA).
 - Key sections: hero, about, ministries, events, sermons, newsletter, contact, footer.
 - **Executive Council** section: leader cards showing photo, name, office, and ranking (01–06); admin can edit info and photos.
+- **WhatsApp integration**: user wants visitors to easily join the church WhatsApp group via a shareable invite link.
 
 ## Brand personality & voice
 
@@ -19,27 +20,30 @@
 - **Typography**: Playfair Display (serif, 700–800) for headings; Inter (400–700) for body.
 - **Layout**: sticky header with nav + CTA; two-column hero (text + decorative panel); section label + title pattern; dark navy ministries grid; date-card event listings; sermon cards with play buttons; gold newsletter band; full contact form.
 - **Interactions**: hover gold accent on nav; hover effects on ministry cards; scroll-to-top button; mobile collapsible nav menu.
-- **Executive Council**: numbered leader cards (ranking 01–06) with photo, name, office. Admin entry is a clearly visible dark **"Admin Sign In"** button near the section header (replaced a nearly invisible faint lock icon). When authenticated, each card shows **Edit** (toggle inline form with Save/Cancel), photo click to **upload** new image, photo hover to **remove**; **"Sign Out (Admin)"** control visible when done. Visitors see read-only view with no edit controls.
+- **WhatsApp touchpoints**: header WhatsApp button, contact section button, and floating green chat bubble all link to the WhatsApp **group invite**; floating bubble and contact button labeled "Join our WhatsApp Group." The "Give via WhatsApp" button uses a direct-chat link with pre-filled greeting "Hello Revival Youth" (group links can't carry pre-filled messages).
+- **Executive Council**: numbered leader cards (ranking 01–06) with photo, name, office. Visible dark **"Admin Sign In"** button near section header. When authenticated, cards show **Edit** (inline form with Save/Cancel), photo click to **upload**, photo hover to **remove**; **"Sign Out (Admin)"** control visible. Visitors see read-only view.
 - **Forms**: loading, success, error, and duplicate-subscriber states for newsletter and contact.
-- **Imagery**: gradients, patterns, and Lucide icons used instead of photos (Pexels unavailable at build time); real photos may be added later.
+- **Imagery**: gradients, patterns, and Lucide icons used instead of photos; real photos may be added later.
 
 ## Decisions, constraints & rationale
 
 - **Stack**: Vite + React, Tailwind CSS, Lucide React icons; `@/` path alias maps to `src/`.
-- **Backend**: Supabase used for newsletter signups, contact form submissions, and executive council data; tables created within project.
-- **Admin auth**: Supabase Auth gated to developer only; placeholder admin account (`admin@revivalyouth.org` / `RevivalAdmin2026!` — changeable later). Account and password verified active.
-- **Row-Level Security**: database RLS enforces public read-only and signed-in-admin write for executive/leader tables; frontend additionally hides all edit controls from visitors.
+- **Backend**: Supabase for newsletter signups, contact submissions, and executive council data.
+- **Admin auth**: Supabase Auth gated to developer only; placeholder admin account (`admin@revivalyouth.org` / `RevivalAdmin2026!` — changeable later). Verified active.
+- **Row-Level Security**: public read-only, signed-in-admin write for leader tables; frontend also hides edit controls from visitors.
 - **Auth state hook**: tracks signed-in status to conditionally render editing UI.
-- **Admin entry visibility**: faint lock icon replaced with explicit "Admin Sign In" button because the original entry was nearly invisible and users couldn't find it.
-- **Church stats (user-confirmed)**: Founded **2022**; Members **100+**; Ministries **1**. Updated in both the About section stat counters and the hero panel member count.
+- **Admin entry visibility**: faint lock icon replaced with explicit "Admin Sign In" button after users couldn't find it.
+- **WhatsApp links**: user-supplied group invite link (`https://chat.whatsapp.com/JV59Rb26x8NKIuDTmy7x0d...`) wired to header, contact, and floating bubble. Pre-filled "Hello Revival Youth" greeting only possible on direct-chat links (used by "Give via WhatsApp"); explained this limitation to user — user may ask to switch all buttons to direct chat.
+- **Church stats (user-confirmed)**: Founded **2022**; Members **100+**; Ministries **1**. Updated in About stat counters and hero panel.
 - No additional UI/icon packages installed beyond defaults.
 - Build and typecheck pass.
 
 ## Open questions & assumptions
 
-- Supabase tables, credentials, and RLS policies are configured within the project environment.
-- Admin credentials and sign-in flow verified at account/password level; full browser end-to-end login + edit/upload round-trip not yet confirmed by user — watch for reported error messages.
+- Supabase tables, credentials, and RLS policies configured within the project environment.
+- Full browser end-to-end admin login + edit/upload round-trip not yet confirmed by user.
 - Placeholder admin credentials should be changed for production.
-- The Ministries section still displays multiple ministry cards although the stat counter now says "1." User was asked whether to trim the section to a single card; awaiting decision on which card to keep.
-- Photo strategy is temporary (gradients/patterns) — confirm whether real photography will be supplied.
+- Ministries section shows multiple cards though stat says "1" — awaiting user decision on trimming to a single card.
+- Whether all WhatsApp buttons should eventually open a one-on-one chat (with greeting) instead of the group — offered to user, awaiting response.
+- Confirm whether real photography will be supplied to replace gradient/pattern placeholders.
 - `.bolt/prompt` contains authoritative global instructions (beauty, stack defaults, path alias); not duplicated here.
