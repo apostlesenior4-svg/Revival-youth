@@ -5,45 +5,42 @@
 - Website for **Revival Youth International**, a church in Dei-Dei, Abuja.
 - Audience: church members, visitors, and newcomers ("I'm New" CTA).
 - Key sections: hero, about, ministries, events, sermons, newsletter, contact, footer.
-- **Executive Council** section: leader cards showing photo, name, office, and ranking (01–06); admin can edit info and photos.
-- **WhatsApp integration**: user wants visitors to easily join the church WhatsApp group via a shareable invite link.
+- **Executive Council** section: leader cards (photo, name, office, ranking 01–06); admin can edit info and photos.
+- **WhatsApp integration**: visitors should easily join the church WhatsApp group via invite link.
 
 ## Brand personality & voice
 
 - Faith-based, welcoming, community-oriented; tagline "A Place to Belong."
 - Core values: Christ-Centered, Spirit-Empowered, Word-Grounded, Community-Driven.
-- Warm but reverent tone; concise headings with supporting descriptive copy.
+- Warm but reverent tone; concise headings with supporting copy.
 
 ## Visual design & UX direction
 
 - **Colors**: navy `#0A1A3A`, gold `#C9A227`, white backgrounds, light blue-grey text `#D6DDF0` on dark.
-- **Typography**: Playfair Display (serif, 700–800) for headings; Inter (400–700) for body.
-- **Layout**: sticky header with nav + CTA; two-column hero (text + decorative panel); section label + title pattern; dark navy ministries grid; date-card event listings; sermon cards with play buttons; gold newsletter band; full contact form.
-- **Interactions**: hover gold accent on nav; hover effects on ministry cards; scroll-to-top button; mobile collapsible nav menu.
-- **WhatsApp touchpoints**: header WhatsApp button, contact section button, and floating green chat bubble all link to the WhatsApp **group invite**; floating bubble and contact button labeled "Join our WhatsApp Group." The "Give via WhatsApp" button uses a direct-chat link with pre-filled greeting "Hello Revival Youth" (group links can't carry pre-filled messages).
-- **Executive Council**: numbered leader cards (ranking 01–06) with photo, name, office. Visible dark **"Admin Sign In"** button near section header. When authenticated, cards show **Edit** (inline form with Save/Cancel), photo click to **upload**, photo hover to **remove**; **"Sign Out (Admin)"** control visible. Visitors see read-only view.
-- **Forms**: loading, success, error, and duplicate-subscriber states for newsletter and contact.
-- **Imagery**: gradients, patterns, and Lucide icons used instead of photos; real photos may be added later.
+- **Typography**: Playfair Display (700–800) headings; Inter (400–700) body.
+- **Layout**: sticky header with nav + CTA; two-column hero; section label + title pattern; dark navy ministries grid; date-card events; sermon cards with play buttons; gold newsletter band; full contact form.
+- **Interactions**: gold hover on nav; ministry card hovers; scroll-to-top; mobile collapsible nav.
+- **WhatsApp touchpoints**: header button, contact button, floating green bubble → group invite link; "Give via WhatsApp" uses direct-chat link with greeting "Hello Revival Youth".
+- **Executive Council**: numbered cards; "Admin Sign In" button near header; when authenticated: inline Edit forms, photo upload on click, photo hover to remove, "Sign Out (Admin)". Visitors see read-only.
+- **Forms**: loading, success, error, duplicate-subscriber states.
+- **Imagery**: gradients/patterns/Lucide icons instead of photos for now.
 
 ## Decisions, constraints & rationale
 
-- **Stack**: Vite + React, Tailwind CSS, Lucide React icons; `@/` path alias maps to `src/`.
-- **Backend**: Supabase for newsletter signups, contact submissions, and executive council data.
-- **Admin auth**: Supabase Auth gated to developer only; placeholder admin account (`admin@revivalyouth.org` / `RevivalAdmin2026!` — changeable later). Verified active.
-- **Row-Level Security**: public read-only, signed-in-admin write for leader tables; frontend also hides edit controls from visitors.
-- **Auth state hook**: tracks signed-in status to conditionally render editing UI.
-- **Admin entry visibility**: faint lock icon replaced with explicit "Admin Sign In" button after users couldn't find it.
-- **WhatsApp links**: user-supplied group invite link (`https://chat.whatsapp.com/JV59Rb26x8NKIuDTmy7x0d...`) wired to header, contact, and floating bubble. Pre-filled "Hello Revival Youth" greeting only possible on direct-chat links (used by "Give via WhatsApp"); explained this limitation to user — user may ask to switch all buttons to direct chat.
-- **Church stats (user-confirmed)**: Founded **2022**; Members **100+**; Ministries **1**. Updated in About stat counters and hero panel.
-- No additional UI/icon packages installed beyond defaults.
-- Build and typecheck pass.
+- **Stack**: Vite + React, Tailwind, Lucide React; `@/` alias → `src/`. No extra UI/icon packages.
+- **Backend**: Supabase for newsletter, contact, and council data; RLS: public read, signed-in-admin write; frontend also hides edit UI from visitors.
+- **Admin auth**: Supabase Auth gated to developer; placeholder account (`admin@revivalyouth.org` / `RevivalAdmin2026!` — change before production). Verified active.
+- **Explicit "Admin Sign In" button** added after users couldn't find faint lock icon.
+- **Church stats (user-confirmed)**: Founded 2022; Members 100+; Ministries 1.
+- **Blank-page debugging (current)**: initial crash fixed, but root cause found — **Supabase URL/key env vars not baked into the production build** (they exist in Bolt's hosted runtime, not in a local file), so all DB calls fail and the page renders nothing. Fix approach: write values into a local env file Vite reads at build time. Code compiles and bundle is valid.
+- If still blank after fix: have user hard-refresh (Ctrl/Cmd+Shift+R), open a new tab, and report the first red console error.
 
 ## Open questions & assumptions
 
-- Supabase tables, credentials, and RLS policies configured within the project environment.
-- Full browser end-to-end admin login + edit/upload round-trip not yet confirmed by user.
-- Placeholder admin credentials should be changed for production.
-- Ministries section shows multiple cards though stat says "1" — awaiting user decision on trimming to a single card.
-- Whether all WhatsApp buttons should eventually open a one-on-one chat (with greeting) instead of the group — offered to user, awaiting response.
-- Confirm whether real photography will be supplied to replace gradient/pattern placeholders.
-- `.bolt/prompt` contains authoritative global instructions (beauty, stack defaults, path alias); not duplicated here.
+- Awaiting user confirmation that local env file fix resolves the blank page (need hard refresh + console error if not).
+- Supabase tables/RLS assumed configured in project environment; full admin login/edit/upload round-trip not yet user-confirmed.
+- Change placeholder admin credentials for production.
+- Ministries section shows multiple cards though stat says "1" — awaiting user decision.
+- Whether all WhatsApp buttons should switch to direct chat (with greeting) — offered, awaiting response.
+- Confirm whether real photography will replace gradient placeholders.
+- `.bolt/prompt` holds authoritative global instructions; not restated here.
